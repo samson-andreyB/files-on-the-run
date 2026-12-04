@@ -1,0 +1,18 @@
+{
+  "private": true,
+  "name": "files-on-the-run-server",
+  "version": "1.0.0",
+  "description": "Собранная игра «Файлы в бегах» и её сервер комнат: набор для хостинга",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0 <25"
+  },
+  "scripts": {
+    "start": "node dist/server/server.mjs"
+  },
+  "dependencies": {
+    "@colyseus/schema": "5.0.52",
+    "colyseus": "0.18.12",
+    "express": "5.3.0"
+  }
+}

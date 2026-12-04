@@ -1,0 +1,17 @@
+# Игра и сервер комнат одним веб-сервисом Render (https://render.com/docs/blueprint-spec).
+# Файл только описывает сервис: он появится, когда владелец репозитория создаст Blueprint
+# в своей учётной записи Render. Выкладка на каждый коммит выключена — только вручную.
+services:
+  - type: web
+    name: files-on-the-run
+    runtime: node
+    plan: free
+    region: frankfurt
+    # Ветка с набором из tools/publish-render.mjs: собранная игра и сервер, исходников в ней нет.
+    branch: server
+    # Собирать нечего — только поставить пакеты сервера.
+    buildCommand: npm install --omit=dev --no-audit --no-fund
+    # Сервер слушает порт из PORT (его задаёт Render) и сам раздаёт dist/client.
+    startCommand: npm start
+    healthCheckPath: /
+    autoDeployTrigger: 'off'
