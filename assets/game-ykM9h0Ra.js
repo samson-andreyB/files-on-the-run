@@ -1,1 +1,0 @@
-import{startM07 as e}from"./m07-o4o92vm1.js";var t={id:`GAME`,title:`Файлы в бегах`,room:`Комната`,label:``,story:!0,game:!0};function n(n,r,i){return e(n,r,i,t)}export{n as startGame};

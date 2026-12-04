@@ -1,1 +1,0 @@
-import{n as e}from"./m04-CtBXD0S0.js";function t(t,n,r){return e(t,n,r,{id:`M06`,title:`Зал M06 — пакости`,pranks:!0})}export{t as startM06};

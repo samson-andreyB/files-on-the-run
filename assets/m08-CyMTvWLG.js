@@ -1,1 +1,0 @@
-import{startM07 as e}from"./m07-o4o92vm1.js";function t(t,n,r){return e(t,n,r,{id:`M08`,title:`Зал M08 — вступление и реплики`,room:`Зал M08 — комната с призами`,label:`Вступление`,story:!0})}export{t as startM08};

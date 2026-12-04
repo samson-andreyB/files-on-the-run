@@ -1,1 +1,0 @@
-import{startM07 as e}from"./m07-o4o92vm1.js";function t(t,n,r){return e(t,n,r,{id:`M11`,title:`Зал M11 — зоны «Мои документы» и «Сеть»`,room:`Зал M11 — комната с призами`,label:`Зоны`,from:1440})}export{t as startM11};
