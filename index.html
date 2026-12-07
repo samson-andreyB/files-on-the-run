@@ -19,12 +19,209 @@
     />
     <meta property="og:image" content="https://samson-andreyb.github.io/files-on-the-run/cover.jpg" />
     <meta property="og:url" content="https://samson-andreyb.github.io/files-on-the-run/" />
-    <style>html,body{background:#3a8dff;height:100%;margin:0;font-family:DejaVu Sans,Verdana,Tahoma,sans-serif;overflow:hidden}#game{width:100vw;height:100vh;display:block}#hud{color:#0a3fa8;-webkit-user-select:none;user-select:none;background:linear-gradient(#fff,#eaf4ff);border-radius:14px;padding:10px 16px;font-size:15px;font-weight:700;line-height:1.5;position:fixed;top:16px;left:16px;box-shadow:0 4px 14px #0a3fa859}#hud small{color:#2e5fb8;font-weight:400;display:block}</style>
-    <script type="module" crossorigin src="./assets/index-B0o_XR4U.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BYZm5tji.css">
+    <!-- Кадр игры — строго 16:9 (решение #221): body размером 1440×810 вписан в окно целиком и
+         растянут одним числом --fit (скрипт в начале body). Всё в игре живёт в пикселях кадра и на
+         любом экране занимает ту же его долю; поля вокруг кадра продолжают его край (фильтр #bleed),
+         небо html — запас на случай, если фильтр не сработал. Доли кадра в стилях — cqw и cqh
+         (body — контейнер), не vw и vh: те меряют окно браузера. -->
+    <style>html{background:linear-gradient(#bfe0ff,#1f6fe6);height:100%;overflow:hidden}body{width:1440px;height:810px;transform:translate(-50%, -50%) scale(var(--fit,1));background:#3a8dff;margin:0;font-family:DejaVu Sans,Verdana,Tahoma,sans-serif;position:fixed;top:50%;left:50%;overflow:hidden;container-type:size}html.bars body{filter:url(#bleed)}#game{width:100%;height:100%;display:block}#hud{color:#0a3fa8;-webkit-user-select:none;user-select:none;background:linear-gradient(#fff,#eaf4ff);border-radius:14px;padding:10px 16px;font-size:15px;font-weight:700;line-height:1.5;position:fixed;top:16px;left:16px;box-shadow:0 4px 14px #0a3fa859}#hud small{color:#2e5fb8;font-weight:400;display:block}</style>
+    <!-- Заставка загрузки: видна сразу, до скриптов; окно дозвона к сети; убирает её src/ui/loader.ts. -->
+    <style>#loader{--p:0;--sky-hi:#bfe0ff;--sky:#3a8dff;--sky-lo:#1f6fe6;--deep:#0a3fa8;--ink:#16296b;--paper:#eaf4ff;--byte:#ffd23f;z-index:1000;background:linear-gradient(180deg, var(--sky-hi) 0%, #7ab8ff 38%, var(--sky) 70%, var(--sky-lo) 100%);color:var(--ink);-webkit-user-select:none;user-select:none;place-items:center;font-family:DejaVu Sans,Verdana,Tahoma,sans-serif;transition:opacity .45s;display:grid;position:fixed;inset:0;overflow:hidden}#loader.ld-out{opacity:0;pointer-events:none}.ld-cloud{background:radial-gradient(closest-side,#fffffff2,#fff0);border-radius:50%;width:26cqw;height:8cqw;animation:linear infinite ldCloud;position:absolute;left:-30cqw}.ld-cloud:before,.ld-cloud:after{content:"";background:inherit;border-radius:50%;position:absolute}.ld-cloud:before{width:55%;height:120%;top:-55%;left:18%}.ld-cloud:after{width:40%;height:90%;top:-35%;left:48%}@keyframes ldCloud{to{transform:translate(160cqw)}}.ld-win{z-index:1;background:linear-gradient(#fff, var(--paper));border-radius:16px;flex-direction:column;width:min(420px,100cqw - 32px);display:flex;position:relative;overflow:hidden;box-shadow:0 0 0 2px #ffffffe6,0 10px 28px #0a3fa859}.ld-title{background:linear-gradient(180deg, #86bcff, var(--sky) 48%, var(--sky-lo) 52%, var(--deep));color:#fff;text-shadow:0 1px 1px #0a3fa8cc;align-items:center;gap:8px;height:30px;padding:0 14px;font-size:13px;font-weight:700;display:flex}.ld-body{flex-direction:column;gap:14px;padding:20px 24px 22px;display:flex}.ld-text{min-height:20px;font-size:14px;line-height:1.4}.ld-meta{color:#2e5fb8;justify-content:space-between;font-size:12px;display:flex}.ld-bar{background:linear-gradient(#dcebff,#cfe6ff);border-radius:999px;height:18px;overflow:hidden;box-shadow:inset 0 0 0 1px #3a8dff73,inset 0 2px 3px #0a3fa82e}.ld-bar>i{height:100%;width:calc(var(--p) * 100%);background:repeating-linear-gradient(115deg, #ffffff47 0 10px, transparent 10px 20px), linear-gradient(180deg, #86bcff, var(--sky) 48%, var(--sky-lo) 52%, var(--deep));background-size:40px 100%,100% 100%;border-radius:999px;min-width:18px;animation:.8s linear infinite ldStripes;display:block}@keyframes ldStripes{to{background-position:40px 0,0 0}}.ld-link{justify-content:space-between;align-items:center;padding:4px 8px;display:flex}.ld-link svg{flex:none;width:64px;height:64px}.ld-dots{flex:1;justify-content:space-evenly;display:flex}.ld-dots i{background:var(--sky);opacity:.2;border-radius:50%;width:10px;height:10px;animation:1.2s ease-in-out infinite ldDot}.ld-dots i:nth-child(2){animation-delay:.15s}.ld-dots i:nth-child(3){animation-delay:.3s}.ld-dots i:nth-child(4){animation-delay:.45s}.ld-dots i:nth-child(5){animation-delay:.6s}@keyframes ldDot{30%{opacity:1;background:var(--byte);transform:scale(1.3)}60%{opacity:.2;transform:none}}.ld-leds{color:#2e5fb8;gap:14px;font-size:11px;display:flex}.ld-leds span{align-items:center;gap:5px;display:flex}.ld-leds b{background:#49d36b;border-radius:50%;width:8px;height:8px;box-shadow:0 0 6px #49d36b}.ld-leds span:nth-child(2) b{animation:.23s step-end infinite ldBlink}.ld-leds span:nth-child(3) b{animation:.37s step-end infinite ldBlink}@keyframes ldBlink{50%{box-shadow:none;background:#1d5b2c}}@media (prefers-reduced-motion:reduce){#loader *,#loader :before,#loader :after{animation-duration:0s!important;animation-iteration-count:1!important}}</style>
+    <script type="module" crossorigin src="./assets/index-Iyyfizdb.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DL0hBiXU.css">
   </head>
   <body>
+    <script>
+      // Кадр вписан в окно: меньшее из отношений ширин и высот. Считается до первой отрисовки.
+      (function () {
+        function fit() {
+          var k = Math.min(
+            innerWidth / document.body.offsetWidth,
+            innerHeight / document.body.offsetHeight,
+          );
+          document.documentElement.style.setProperty('--fit', k.toFixed(5));
+          // Поля есть, когда окно не 16:9: тогда кадр идёт через фильтр #bleed.
+          var bars =
+            innerWidth - document.body.offsetWidth * k > 1 ||
+            innerHeight - document.body.offsetHeight * k > 1;
+          document.documentElement.classList.toggle('bars', bars);
+        }
+        fit();
+        addEventListener('resize', fit);
+      })();
+    </script>
+    <!-- Поля: полоска у края кадра (со 2-го по 10-й px вглубь) повторена наружу и размыта вдоль
+         края; после размытия цвет у концов поля восстановлен (feFuncA). Числа — в пикселях кадра
+         1440×810; запас — по кадру в каждую сторону, лишнее срезает окно. Поле накрывает крайний
+         1 px кадра: на дробном масштабе в нём просвечивает фон body. Сначала левое и правое поле,
+         затем верхнее и нижнее во всю ширину — так заполнены и углы. Сам кадр не меняется. -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <filter
+        id="bleed"
+        filterUnits="userSpaceOnUse"
+        x="-1440"
+        y="-810"
+        width="4320"
+        height="2430"
+        color-interpolation-filters="sRGB"
+      >
+        <feOffset in="SourceGraphic" x="2" y="0" width="8" height="810" />
+        <feTile x="-1440" y="0" width="1441" height="810" />
+        <feGaussianBlur stdDeviation="8 36" x="-1440" y="0" width="1441" height="810" />
+        <feComponentTransfer result="left">
+          <feFuncA type="linear" slope="255" />
+        </feComponentTransfer>
+
+        <feOffset in="SourceGraphic" x="1430" y="0" width="8" height="810" />
+        <feTile x="1439" y="0" width="1441" height="810" />
+        <feGaussianBlur stdDeviation="8 36" x="1439" y="0" width="1441" height="810" />
+        <feComponentTransfer result="right">
+          <feFuncA type="linear" slope="255" />
+        </feComponentTransfer>
+
+        <feMerge result="wide">
+          <feMergeNode in="SourceGraphic" />
+          <feMergeNode in="left" />
+          <feMergeNode in="right" />
+        </feMerge>
+
+        <feOffset in="wide" x="-1440" y="2" width="4320" height="8" />
+        <feTile x="-1440" y="-810" width="4320" height="811" />
+        <feGaussianBlur stdDeviation="36 8" x="-1440" y="-810" width="4320" height="811" />
+        <feComponentTransfer result="top">
+          <feFuncA type="linear" slope="255" />
+        </feComponentTransfer>
+
+        <feOffset in="wide" x="-1440" y="800" width="4320" height="8" />
+        <feTile x="-1440" y="809" width="4320" height="811" />
+        <feGaussianBlur stdDeviation="36 8" x="-1440" y="809" width="4320" height="811" />
+        <feComponentTransfer result="bottom">
+          <feFuncA type="linear" slope="255" />
+        </feComponentTransfer>
+
+        <feMerge>
+          <feMergeNode in="wide" />
+          <feMergeNode in="top" />
+          <feMergeNode in="bottom" />
+        </feMerge>
+      </filter>
+    </svg>
     <canvas id="game"></canvas>
+    <div id="loader" role="progressbar" aria-label="Загрузка игры">
+      <div class="ld-cloud" style="top: 12%; animation-duration: 46s; animation-delay: -10s"></div>
+      <div
+        class="ld-cloud"
+        style="top: 30%; animation-duration: 62s; animation-delay: -40s; opacity: 0.8"
+      ></div>
+      <div
+        class="ld-cloud"
+        style="top: 64%; animation-duration: 54s; animation-delay: -25s; opacity: 0.6"
+      ></div>
+      <div
+        class="ld-cloud"
+        style="top: 82%; animation-duration: 70s; animation-delay: -5s; opacity: 0.5"
+      ></div>
+
+      <!-- 1 — Подключение к сети -->
+      <div class="ld-win">
+        <div class="ld-title">Подключение к сети</div>
+        <div class="ld-body">
+          <div class="ld-link">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <rect
+                x="6"
+                y="8"
+                width="52"
+                height="36"
+                rx="5"
+                fill="#eaf4ff"
+                stroke="#0a3fa8"
+                stroke-width="3"
+              />
+              <rect x="12" y="14" width="40" height="24" rx="2" fill="#3a8dff" />
+              <path d="M14 30 q8 -10 16 -4 t20 -6 v18 h-36z" fill="#5fc35a" />
+              <rect x="26" y="44" width="12" height="7" fill="#0a3fa8" />
+              <rect x="16" y="51" width="32" height="6" rx="3" fill="#0a3fa8" />
+            </svg>
+            <div class="ld-dots"><i></i><i></i><i></i><i></i><i></i></div>
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="25" fill="#3a8dff" stroke="#0a3fa8" stroke-width="3" />
+              <path
+                d="M18 18 q8 4 10 12 t-6 14 M38 10 q-4 8 4 12 t10 10 M40 46 q6 -4 12 -2"
+                fill="none"
+                stroke="#5fc35a"
+                stroke-width="6"
+                stroke-linecap="round"
+              />
+              <ellipse
+                cx="32"
+                cy="32"
+                rx="12"
+                ry="25"
+                fill="none"
+                stroke="#eaf4ff"
+                stroke-width="1.5"
+                opacity="0.6"
+              />
+              <path d="M7 32 h50" stroke="#eaf4ff" stroke-width="1.5" opacity="0.6" />
+            </svg>
+          </div>
+          <div
+            class="ld-text"
+            data-ld-step="Набор номера…|Проверка имени и пароля…|Регистрация компьютера в сети…|Открытие рабочего стола…"
+          >
+            Набор номера…
+          </div>
+          <div class="ld-bar"><i></i></div>
+          <div class="ld-meta">
+            <div class="ld-leds">
+              <span><b></b>ДН</span><span><b></b>ПД</span><span><b></b>ПРД</span>
+            </div>
+            <span data-ld-pct>0%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var el = document.getElementById('loader');
+        var p = 0;
+        var done = false;
+        var pct = el.querySelectorAll('[data-ld-pct]');
+        var steps = el.querySelectorAll('[data-ld-step]');
+        function set(list, text) {
+          for (var i = 0; i < list.length; i++) {
+            if (list[i].textContent !== text) list[i].textContent = text;
+          }
+        }
+        // Сколько загружено, браузер не говорит: полоса быстро идёт к 94 % и добегает, когда игра готова.
+        function tick() {
+          p += ((done ? 1 : 0.94) - p) * (done ? 0.3 : 0.018);
+          el.style.setProperty('--p', p.toFixed(4));
+          el.setAttribute('aria-valuenow', String(Math.round(p * 100)));
+          set(pct, Math.round(p * 100) + '%');
+          for (var i = 0; i < steps.length; i++) {
+            var parts = steps[i].getAttribute('data-ld-step').split('|');
+            var text = parts[Math.min(parts.length - 1, Math.floor(p * parts.length))];
+            if (steps[i].textContent !== text) steps[i].textContent = text;
+          }
+          if (done && p > 0.995) {
+            el.classList.add('ld-out');
+            setTimeout(function () {
+              el.remove();
+            }, 500);
+            return;
+          }
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        // Игра зовёт, когда первый кадр и сцена меню готовы (src/ui/loader.ts); на случай сбоя — сама через 20 с.
+        window.__loaderDone = function () {
+          done = true;
+        };
+        setTimeout(window.__loaderDone, 20000);
+      })();
+    </script>
     <div id="hud">
       <span id="hud-title">Файлы в бегах — проверка окружения</span>
       <small id="hud-net">Сеть: подключение…</small>
