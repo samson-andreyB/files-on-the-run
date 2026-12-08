@@ -19,16 +19,36 @@
     />
     <meta property="og:image" content="https://samson-andreyb.github.io/files-on-the-run/cover.jpg" />
     <meta property="og:url" content="https://samson-andreyb.github.io/files-on-the-run/" />
-    <!-- Кадр игры — строго 16:9 (решение #221): body размером 1440×810 вписан в окно целиком и
-         растянут одним числом --fit (скрипт в начале body). Всё в игре живёт в пикселях кадра и на
-         любом экране занимает ту же его долю; поля вокруг кадра продолжают его край (фильтр #bleed),
-         небо html — запас на случай, если фильтр не сработал. Доли кадра в стилях — cqw и cqh
+    <!-- Кадр игры 16:9 (решения #221, #294): body размером 1440×810 вписан в окно целиком и
+         растянут одним числом --fit (скрипт в начале body). Окна, HUD и комикс живут в пикселях
+         кадра и на любом экране занимают ту же его долю. 3D-холст выходит за кадр на поля
+         (--pad-x, --pad-y — в пикселях кадра) и рисует мир на весь экран; в самом кадре картинка
+         та же, что на 16:9. Небо html видно до первой отрисовки. Доли кадра в стилях — cqw и cqh
          (body — контейнер), не vw и vh: те меряют окно браузера. -->
-    <style>html{background:linear-gradient(#bfe0ff,#1f6fe6);height:100%;overflow:hidden}body{width:1440px;height:810px;transform:translate(-50%, -50%) scale(var(--fit,1));background:#3a8dff;margin:0;font-family:DejaVu Sans,Verdana,Tahoma,sans-serif;position:fixed;top:50%;left:50%;overflow:hidden;container-type:size}html.bars body{filter:url(#bleed)}#game{width:100%;height:100%;display:block}#hud{color:#0a3fa8;-webkit-user-select:none;user-select:none;background:linear-gradient(#fff,#eaf4ff);border-radius:14px;padding:10px 16px;font-size:15px;font-weight:700;line-height:1.5;position:fixed;top:16px;left:16px;box-shadow:0 4px 14px #0a3fa859}#hud small{color:#2e5fb8;font-weight:400;display:block}</style>
-    <!-- Заставка загрузки: видна сразу, до скриптов; окно дозвона к сети; убирает её src/ui/loader.ts. -->
-    <style>#loader{--p:0;--sky-hi:#bfe0ff;--sky:#3a8dff;--sky-lo:#1f6fe6;--deep:#0a3fa8;--ink:#16296b;--paper:#eaf4ff;--byte:#ffd23f;z-index:1000;background:linear-gradient(180deg, var(--sky-hi) 0%, #7ab8ff 38%, var(--sky) 70%, var(--sky-lo) 100%);color:var(--ink);-webkit-user-select:none;user-select:none;place-items:center;font-family:DejaVu Sans,Verdana,Tahoma,sans-serif;transition:opacity .45s;display:grid;position:fixed;inset:0;overflow:hidden}#loader.ld-out{opacity:0;pointer-events:none}.ld-cloud{background:radial-gradient(closest-side,#fffffff2,#fff0);border-radius:50%;width:26cqw;height:8cqw;animation:linear infinite ldCloud;position:absolute;left:-30cqw}.ld-cloud:before,.ld-cloud:after{content:"";background:inherit;border-radius:50%;position:absolute}.ld-cloud:before{width:55%;height:120%;top:-55%;left:18%}.ld-cloud:after{width:40%;height:90%;top:-35%;left:48%}@keyframes ldCloud{to{transform:translate(160cqw)}}.ld-win{z-index:1;background:linear-gradient(#fff, var(--paper));border-radius:16px;flex-direction:column;width:min(420px,100cqw - 32px);display:flex;position:relative;overflow:hidden;box-shadow:0 0 0 2px #ffffffe6,0 10px 28px #0a3fa859}.ld-title{background:linear-gradient(180deg, #86bcff, var(--sky) 48%, var(--sky-lo) 52%, var(--deep));color:#fff;text-shadow:0 1px 1px #0a3fa8cc;align-items:center;gap:8px;height:30px;padding:0 14px;font-size:13px;font-weight:700;display:flex}.ld-body{flex-direction:column;gap:14px;padding:20px 24px 22px;display:flex}.ld-text{min-height:20px;font-size:14px;line-height:1.4}.ld-meta{color:#2e5fb8;justify-content:space-between;font-size:12px;display:flex}.ld-bar{background:linear-gradient(#dcebff,#cfe6ff);border-radius:999px;height:18px;overflow:hidden;box-shadow:inset 0 0 0 1px #3a8dff73,inset 0 2px 3px #0a3fa82e}.ld-bar>i{height:100%;width:calc(var(--p) * 100%);background:repeating-linear-gradient(115deg, #ffffff47 0 10px, transparent 10px 20px), linear-gradient(180deg, #86bcff, var(--sky) 48%, var(--sky-lo) 52%, var(--deep));background-size:40px 100%,100% 100%;border-radius:999px;min-width:18px;animation:.8s linear infinite ldStripes;display:block}@keyframes ldStripes{to{background-position:40px 0,0 0}}.ld-link{justify-content:space-between;align-items:center;padding:4px 8px;display:flex}.ld-link svg{flex:none;width:64px;height:64px}.ld-dots{flex:1;justify-content:space-evenly;display:flex}.ld-dots i{background:var(--sky);opacity:.2;border-radius:50%;width:10px;height:10px;animation:1.2s ease-in-out infinite ldDot}.ld-dots i:nth-child(2){animation-delay:.15s}.ld-dots i:nth-child(3){animation-delay:.3s}.ld-dots i:nth-child(4){animation-delay:.45s}.ld-dots i:nth-child(5){animation-delay:.6s}@keyframes ldDot{30%{opacity:1;background:var(--byte);transform:scale(1.3)}60%{opacity:.2;transform:none}}.ld-leds{color:#2e5fb8;gap:14px;font-size:11px;display:flex}.ld-leds span{align-items:center;gap:5px;display:flex}.ld-leds b{background:#49d36b;border-radius:50%;width:8px;height:8px;box-shadow:0 0 6px #49d36b}.ld-leds span:nth-child(2) b{animation:.23s step-end infinite ldBlink}.ld-leds span:nth-child(3) b{animation:.37s step-end infinite ldBlink}@keyframes ldBlink{50%{box-shadow:none;background:#1d5b2c}}@media (prefers-reduced-motion:reduce){#loader *,#loader :before,#loader :after{animation-duration:0s!important;animation-iteration-count:1!important}}</style>
-    <script type="module" crossorigin src="./assets/index-Iyyfizdb.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DL0hBiXU.css">
+    <style>html{background:linear-gradient(#bfe0ff,#1f6fe6);height:100%;overflow:hidden}body{width:1440px;height:810px;transform:translate(-50%, -50%) scale(var(--fit,1));background:#3a8dff;margin:0;font-family:DejaVu Sans,Verdana,Tahoma,sans-serif;position:fixed;top:50%;left:50%;overflow:visible;container-type:size}#game{left:calc(-1 * var(--pad-x,0px));top:calc(-1 * var(--pad-y,0px));width:calc(100% + 2 * var(--pad-x,0px));height:calc(100% + 2 * var(--pad-y,0px));display:block;position:absolute}#hud{color:#0a3fa8;-webkit-user-select:none;user-select:none;background:linear-gradient(#fff,#eaf4ff);border-radius:14px;padding:10px 16px;font-size:15px;font-weight:700;line-height:1.5;position:fixed;top:16px;left:16px;box-shadow:0 4px 14px #0a3fa859}#hud small{color:#2e5fb8;font-weight:400;display:block}</style>
+    <!-- Заставка загрузки (#285): небо с пузырями, как в главном меню; логотип стоит ровно там же,
+         где логотип меню (src/ui/menuAero.css), — заставка тает, логотип остаётся на месте. Внизу
+         слева, на месте подсказки клавиш, — гель-полоса, по ней бежит герой-файл; справа копирайт,
+         как в меню. Видна сразу, до скриптов; убирает её src/ui/loader.ts. Шрифт Nunito — свой
+         (public/fonts) и единственный на всю игру: второе объявление того же шрифта из скрипта
+         перекачивало бы его, и буквы скакали бы на запасной шрифт. -->
+    <link
+      rel="preload"
+      href="./fonts/nunito-cyrillic-900.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./fonts/nunito-cyrillic-800.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style>@font-face{font-family:Nunito;font-weight:800;font-display:block;src:url(fonts/nunito-cyrillic-800.woff2)format("woff2");unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}@font-face{font-family:Nunito;font-weight:800;font-display:block;src:url(fonts/nunito-latin-800.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2212}@font-face{font-family:Nunito;font-weight:900;font-display:block;src:url(fonts/nunito-cyrillic-900.woff2)format("woff2");unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}@font-face{font-family:Nunito;font-weight:900;font-display:block;src:url(fonts/nunito-latin-900.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2212}#loader{--p:0;--frame-x:calc(48px + var(--pad-x,0px));--frame-y:calc(32px + var(--pad-y,0px));--ink:#0b3a8c;--green-gel:linear-gradient(#b4f57c 0%, #5fcc2c 48%, #34a812 52%, #63d33a 100%);inset:calc(-1 * var(--pad-y,0px)) calc(-1 * var(--pad-x,0px));z-index:1000;color:var(--ink);-webkit-user-select:none;user-select:none;background:radial-gradient(520px 360px at 72% 24%,#fffffff2,#fff0 70%),repeating-linear-gradient(-16deg,#0000 0 118px,#ffffff4d 118px 120px),linear-gradient(165deg,#2f7fe0 0%,#6fb2f2 38%,#b9dcff 70%,#e6f3ff 100%);font-family:Nunito,DejaVu Sans,sans-serif;transition:opacity .45s;position:fixed;overflow:hidden}#loader.ld-out{opacity:0;pointer-events:none}.ld-bubble{width:var(--d);height:var(--d);animation:ldRise var(--t) linear var(--w) infinite;background:radial-gradient(circle at 32% 28%,#fffffff2 0 9%,#fff0 10%),radial-gradient(circle,#fff0 58%,#ffffff8c 72%,#ffffffe6 100%);border-radius:50%;position:absolute;bottom:-120px;box-shadow:inset 0 -4px 10px #78beff59}@keyframes ldRise{to{translate:0 calc(-1000px - 2 * var(--pad-y,0px))}}.ld-fx{color:#0000;background:var(--fx-fill);-webkit-background-clip:text;background-clip:text;position:relative}.ld-fx:before{content:attr(data-text);z-index:-1;color:#0000;white-space:nowrap;pointer-events:none;position:absolute;top:0;left:0}.ld-logo{left:var(--frame-x);top:var(--frame-y);justify-content:flex-start;align-items:center;width:600px;height:210px;margin:0;font-size:32px;display:flex;position:absolute}.ld-logo b{letter-spacing:-3px;white-space:nowrap;--fx-fill:linear-gradient(#fff 0 50%, #d9f1ff 54%, #a9dcff 100%);margin:-30px 0 0 -4px;font-size:118px;font-weight:900;line-height:1}.ld-logo b:before{-webkit-text-stroke:6px #1f78d6;text-shadow:0 3px #1563bd,0 5px #0f4fa0,0 12px 24px #00328c80,0 0 30px #ffffffb3}.ld-ribbon{filter:drop-shadow(0 8px 14px #145a0a59);position:absolute;bottom:6px;left:250px;rotate:-4deg}.ld-ribbon-face{background:var(--green-gel);border-radius:999px;padding:8px 30px 12px;display:block;position:relative;box-shadow:inset 0 0 0 2px #ffffff8c,0 0 0 3px #ffffffd9}.ld-ribbon-face:after{content:"";pointer-events:none;background:linear-gradient(#ffffffd9,#ffffff26);border-radius:999px;height:46%;position:absolute;top:3px;left:14px;right:14px}.ld-ribbon .ld-fx{white-space:nowrap;--fx-fill:linear-gradient(#fff, #f0ffe6);font-size:44px;font-weight:900;line-height:1}.ld-ribbon .ld-fx:before{text-shadow:0 2px 4px #1450008c}.ld-load{left:var(--frame-x);bottom:var(--frame-y);flex-direction:column-reverse;width:560px;display:flex;position:absolute}.ld-head{color:#fff;text-shadow:0 2px 6px #002d7873;justify-content:space-between;align-items:baseline;margin-top:10px;font-weight:900;display:flex}.ld-head span{font-size:20px}.ld-head strong{font-variant-numeric:tabular-nums;font-size:30px}.ld-track{background:#ffffff8c;border-radius:999px;height:36px;position:relative;box-shadow:inset 0 0 0 2px #fffffff2,inset 0 3px 6px #0a3c8c40}.ld-fill{width:calc((100% - 8px) * var(--p));background:var(--green-gel);border-radius:999px;min-width:28px;position:absolute;top:4px;bottom:4px;left:4px;box-shadow:inset 0 0 0 2px #ffffff80,0 0 18px 2px #96ff6e80}.ld-fill:after{content:"";background:linear-gradient(#ffffffd9,#ffffff1a);border-radius:999px;height:42%;position:absolute;top:2px;left:10px;right:10px}.ld-runner{z-index:1;bottom:26px;left:clamp(0px, calc(4px + (100% - 8px) * var(--p) - 46px), calc(100% - 58px));filter:drop-shadow(0 5px 5px #002d784d);width:58px;height:82px;animation:.32s ease-in-out infinite alternate ldHop;position:absolute}.ld-runner svg{width:100%;height:100%;overflow:visible}.ld-step-b{opacity:0}.ld-runner .ld-step-a{animation:.32s step-end infinite ldStep}.ld-runner .ld-step-b{animation:.32s step-end infinite reverse ldStep}@keyframes ldHop{to{translate:0 -6px}}@keyframes ldStep{50%{opacity:0}0%,49%{opacity:1}}.ld-spark{bottom:40px;left:calc(4px + (100% - 8px) * var(--p) - 40px);opacity:0;width:9px;height:9px;animation:ldSpark .9s ease-out var(--w) infinite;background:#fff;border-radius:2px;position:absolute;rotate:45deg;box-shadow:0 0 8px #fff}@keyframes ldSpark{0%{opacity:.95;translate:0;scale:1}to{opacity:0;translate:-70px var(--dy);scale:.3}}.ld-copy{right:var(--frame-x);bottom:var(--frame-y);color:#0b3a8cb3;text-shadow:0 1px #fffc;align-items:center;height:44px;font-size:16px;font-weight:800;display:flex;position:absolute}@media (prefers-reduced-motion:reduce){#loader *,#loader :before,#loader :after{animation-duration:0s!important;animation-iteration-count:1!important}}</style>
+    <script type="module" crossorigin src="./assets/index-32iDlrHD.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BYkm2ANe.css">
   </head>
   <body>
     <script>
@@ -39,172 +59,171 @@
             innerWidth / document.body.offsetWidth,
             innerHeight / document.body.offsetHeight,
           );
-          document.documentElement.style.setProperty('--fit', k.toFixed(5));
-          // Поля есть, когда окно не 16:9: тогда кадр идёт через фильтр #bleed.
-          var bars =
-            innerWidth - document.body.offsetWidth * k > 1 ||
-            innerHeight - document.body.offsetHeight * k > 1;
-          document.documentElement.classList.toggle('bars', bars);
+          var root = document.documentElement.style;
+          root.setProperty('--fit', k.toFixed(5));
+          // Поля вокруг кадра в его пикселях: на них 3D-холст выходит за кадр.
+          var padX = Math.max(0, (innerWidth / k - document.body.offsetWidth) / 2);
+          var padY = Math.max(0, (innerHeight / k - document.body.offsetHeight) / 2);
+          root.setProperty('--pad-x', Math.ceil(padX) + 'px');
+          root.setProperty('--pad-y', Math.ceil(padY) + 'px');
         }
         fit();
         addEventListener('resize', fit);
       })();
     </script>
-    <!-- Поля: полоска у края кадра (со 2-го по 10-й px вглубь) повторена наружу и размыта вдоль
-         края; после размытия цвет у концов поля восстановлен (feFuncA). Числа — в пикселях кадра
-         1440×810; запас — по кадру в каждую сторону, лишнее срезает окно. Поле накрывает крайний
-         1 px кадра: на дробном масштабе в нём просвечивает фон body. Сначала левое и правое поле,
-         затем верхнее и нижнее во всю ширину — так заполнены и углы. Сам кадр не меняется. -->
-    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-      <filter
-        id="bleed"
-        filterUnits="userSpaceOnUse"
-        x="-1440"
-        y="-810"
-        width="4320"
-        height="2430"
-        color-interpolation-filters="sRGB"
-      >
-        <feOffset in="SourceGraphic" x="2" y="0" width="8" height="810" />
-        <feTile x="-1440" y="0" width="1441" height="810" />
-        <feGaussianBlur stdDeviation="8 36" x="-1440" y="0" width="1441" height="810" />
-        <feComponentTransfer result="left">
-          <feFuncA type="linear" slope="255" />
-        </feComponentTransfer>
-
-        <feOffset in="SourceGraphic" x="1430" y="0" width="8" height="810" />
-        <feTile x="1439" y="0" width="1441" height="810" />
-        <feGaussianBlur stdDeviation="8 36" x="1439" y="0" width="1441" height="810" />
-        <feComponentTransfer result="right">
-          <feFuncA type="linear" slope="255" />
-        </feComponentTransfer>
-
-        <feMerge result="wide">
-          <feMergeNode in="SourceGraphic" />
-          <feMergeNode in="left" />
-          <feMergeNode in="right" />
-        </feMerge>
-
-        <feOffset in="wide" x="-1440" y="2" width="4320" height="8" />
-        <feTile x="-1440" y="-810" width="4320" height="811" />
-        <feGaussianBlur stdDeviation="36 8" x="-1440" y="-810" width="4320" height="811" />
-        <feComponentTransfer result="top">
-          <feFuncA type="linear" slope="255" />
-        </feComponentTransfer>
-
-        <feOffset in="wide" x="-1440" y="800" width="4320" height="8" />
-        <feTile x="-1440" y="809" width="4320" height="811" />
-        <feGaussianBlur stdDeviation="36 8" x="-1440" y="809" width="4320" height="811" />
-        <feComponentTransfer result="bottom">
-          <feFuncA type="linear" slope="255" />
-        </feComponentTransfer>
-
-        <feMerge>
-          <feMergeNode in="wide" />
-          <feMergeNode in="top" />
-          <feMergeNode in="bottom" />
-        </feMerge>
-      </filter>
-    </svg>
     <canvas id="game"></canvas>
     <div id="loader" role="progressbar" aria-label="Загрузка игры">
-      <div class="ld-cloud" style="top: 12%; animation-duration: 46s; animation-delay: -10s"></div>
-      <div
-        class="ld-cloud"
-        style="top: 30%; animation-duration: 62s; animation-delay: -40s; opacity: 0.8"
-      ></div>
-      <div
-        class="ld-cloud"
-        style="top: 64%; animation-duration: 54s; animation-delay: -25s; opacity: 0.6"
-      ></div>
-      <div
-        class="ld-cloud"
-        style="top: 82%; animation-duration: 70s; animation-delay: -5s; opacity: 0.5"
-      ></div>
+      <i class="ld-bubble" style="--d: 64px; left: 6%; --t: 26s; --w: -4s"></i>
+      <i class="ld-bubble" style="--d: 30px; left: 17%; --t: 19s; --w: -12s"></i>
+      <i class="ld-bubble" style="--d: 86px; left: 31%; --t: 31s; --w: -20s"></i>
+      <i class="ld-bubble" style="--d: 42px; left: 44%; --t: 22s; --w: -6s"></i>
+      <i class="ld-bubble" style="--d: 24px; left: 52%; --t: 17s; --w: -14s"></i>
+      <i class="ld-bubble" style="--d: 70px; left: 61%; --t: 28s; --w: -2s"></i>
+      <i class="ld-bubble" style="--d: 36px; left: 70%; --t: 21s; --w: -17s"></i>
+      <i class="ld-bubble" style="--d: 92px; left: 80%; --t: 34s; --w: -9s"></i>
+      <i class="ld-bubble" style="--d: 48px; left: 89%; --t: 24s; --w: -21s"></i>
+      <i class="ld-bubble" style="--d: 28px; left: 95%; --t: 18s; --w: -3s"></i>
 
-      <!-- 1 — Подключение к сети -->
-      <div class="ld-win">
-        <div class="ld-title">Подключение к сети</div>
-        <div class="ld-body">
-          <div class="ld-link">
-            <svg viewBox="0 0 64 64" aria-hidden="true">
-              <rect
-                x="6"
-                y="8"
-                width="52"
-                height="36"
-                rx="5"
-                fill="#eaf4ff"
-                stroke="#0a3fa8"
-                stroke-width="3"
-              />
-              <rect x="12" y="14" width="40" height="24" rx="2" fill="#3a8dff" />
-              <path d="M14 30 q8 -10 16 -4 t20 -6 v18 h-36z" fill="#5fc35a" />
-              <rect x="26" y="44" width="12" height="7" fill="#0a3fa8" />
-              <rect x="16" y="51" width="32" height="6" rx="3" fill="#0a3fa8" />
+      <h1 class="ld-logo" aria-label="Файлы в бегах">
+        <b class="ld-fx" data-text="Файлы">Файлы</b>
+        <span class="ld-ribbon"
+          ><span class="ld-ribbon-face"
+            ><span class="ld-fx" data-text="в бегах">в бегах</span></span
+          ></span
+        >
+      </h1>
+
+      <div class="ld-load">
+        <div class="ld-head"><span>Загрузка</span><strong data-ld-pct>0%</strong></div>
+        <div class="ld-track">
+          <div class="ld-fill"></div>
+          <i class="ld-spark" style="--w: 0s; --dy: -18px"></i>
+          <i class="ld-spark" style="--w: -0.3s; --dy: 6px"></i>
+          <i class="ld-spark" style="--w: -0.6s; --dy: -30px"></i>
+          <!-- Герой-файл: лист с загнутым уголком, глаза, улыбка, руки и кроссовки; две фазы шага. -->
+          <div class="ld-runner" aria-hidden="true">
+            <svg viewBox="0 0 76 108">
+              <g transform="rotate(8 38 60)">
+                <g class="ld-step-a">
+                  <path d="M14 34 L8 52" stroke="#1b5fd0" stroke-width="6" stroke-linecap="round" />
+                  <path
+                    d="M62 30 L72 18"
+                    stroke="#1b5fd0"
+                    stroke-width="6"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M28 76 L18 92"
+                    stroke="#1b5fd0"
+                    stroke-width="7"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M46 76 L58 86"
+                    stroke="#1b5fd0"
+                    stroke-width="7"
+                    stroke-linecap="round"
+                  />
+                  <ellipse
+                    cx="14"
+                    cy="96"
+                    rx="12"
+                    ry="7"
+                    fill="#fff"
+                    stroke="#1b5fd0"
+                    stroke-width="3"
+                  />
+                  <ellipse
+                    cx="62"
+                    cy="88"
+                    rx="12"
+                    ry="7"
+                    fill="#fff"
+                    stroke="#1b5fd0"
+                    stroke-width="3"
+                  />
+                  <circle cx="8" cy="52" r="5" fill="#fff" />
+                  <circle cx="72" cy="18" r="5" fill="#fff" />
+                </g>
+                <g class="ld-step-b">
+                  <path d="M14 30 L4 20" stroke="#1b5fd0" stroke-width="6" stroke-linecap="round" />
+                  <path
+                    d="M62 34 L68 52"
+                    stroke="#1b5fd0"
+                    stroke-width="6"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M28 76 L22 90"
+                    stroke="#1b5fd0"
+                    stroke-width="7"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M46 76 L52 94"
+                    stroke="#1b5fd0"
+                    stroke-width="7"
+                    stroke-linecap="round"
+                  />
+                  <ellipse
+                    cx="20"
+                    cy="94"
+                    rx="12"
+                    ry="7"
+                    fill="#fff"
+                    stroke="#1b5fd0"
+                    stroke-width="3"
+                  />
+                  <ellipse
+                    cx="56"
+                    cy="98"
+                    rx="12"
+                    ry="7"
+                    fill="#fff"
+                    stroke="#1b5fd0"
+                    stroke-width="3"
+                  />
+                  <circle cx="4" cy="20" r="5" fill="#fff" />
+                  <circle cx="68" cy="52" r="5" fill="#fff" />
+                </g>
+                <rect x="12" y="4" width="52" height="74" rx="8" fill="#2f7fe8" />
+                <path
+                  d="M20 10 H46 L58 22 V68 Q58 72 54 72 H20 Q16 72 16 68 V14 Q16 10 20 10 Z"
+                  fill="#f4f8ff"
+                />
+                <path d="M46 10 V20 Q46 22 48 22 H58 Z" fill="#cfe6ff" />
+                <ellipse cx="31" cy="36" rx="4.5" ry="6" fill="#1b4fb0" />
+                <ellipse cx="44" cy="36" rx="4.5" ry="6" fill="#1b4fb0" />
+                <circle cx="32" cy="34" r="1.6" fill="#fff" />
+                <circle cx="45" cy="34" r="1.6" fill="#fff" />
+                <path
+                  d="M31 50 Q38 56 45 50"
+                  fill="none"
+                  stroke="#1b4fb0"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+              </g>
             </svg>
-            <div class="ld-dots"><i></i><i></i><i></i><i></i><i></i></div>
-            <svg viewBox="0 0 64 64" aria-hidden="true">
-              <circle cx="32" cy="32" r="25" fill="#3a8dff" stroke="#0a3fa8" stroke-width="3" />
-              <path
-                d="M18 18 q8 4 10 12 t-6 14 M38 10 q-4 8 4 12 t10 10 M40 46 q6 -4 12 -2"
-                fill="none"
-                stroke="#5fc35a"
-                stroke-width="6"
-                stroke-linecap="round"
-              />
-              <ellipse
-                cx="32"
-                cy="32"
-                rx="12"
-                ry="25"
-                fill="none"
-                stroke="#eaf4ff"
-                stroke-width="1.5"
-                opacity="0.6"
-              />
-              <path d="M7 32 h50" stroke="#eaf4ff" stroke-width="1.5" opacity="0.6" />
-            </svg>
-          </div>
-          <div
-            class="ld-text"
-            data-ld-step="Набор номера…|Проверка имени и пароля…|Регистрация компьютера в сети…|Открытие рабочего стола…"
-          >
-            Набор номера…
-          </div>
-          <div class="ld-bar"><i></i></div>
-          <div class="ld-meta">
-            <div class="ld-leds">
-              <span><b></b>ДН</span><span><b></b>ПД</span><span><b></b>ПРД</span>
-            </div>
-            <span data-ld-pct>0%</span>
           </div>
         </div>
       </div>
+
+      <div class="ld-copy">© 2004 Файлы в бегах · Dial-Up Dash</div>
     </div>
     <script>
       (function () {
         var el = document.getElementById('loader');
         var p = 0;
         var done = false;
-        var pct = el.querySelectorAll('[data-ld-pct]');
-        var steps = el.querySelectorAll('[data-ld-step]');
-        function set(list, text) {
-          for (var i = 0; i < list.length; i++) {
-            if (list[i].textContent !== text) list[i].textContent = text;
-          }
-        }
+        var pct = el.querySelector('[data-ld-pct]');
         // Сколько загружено, браузер не говорит: полоса быстро идёт к 94 % и добегает, когда игра готова.
         function tick() {
           p += ((done ? 1 : 0.94) - p) * (done ? 0.3 : 0.018);
           el.style.setProperty('--p', p.toFixed(4));
           el.setAttribute('aria-valuenow', String(Math.round(p * 100)));
-          set(pct, Math.round(p * 100) + '%');
-          for (var i = 0; i < steps.length; i++) {
-            var parts = steps[i].getAttribute('data-ld-step').split('|');
-            var text = parts[Math.min(parts.length - 1, Math.floor(p * parts.length))];
-            if (steps[i].textContent !== text) steps[i].textContent = text;
-          }
+          var text = Math.round(p * 100) + '%';
+          if (pct.textContent !== text) pct.textContent = text;
           if (done && p > 0.995) {
             el.classList.add('ld-out');
             setTimeout(function () {
@@ -226,6 +245,6 @@
       <span id="hud-title">Файлы в бегах — проверка окружения</span>
       <small id="hud-net">Сеть: подключение…</small>
       <small>Стрелки ← → или A / D — смена полосы</small>
-    </div>
+    </div>
   </body>
 </html>
